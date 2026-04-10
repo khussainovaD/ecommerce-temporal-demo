@@ -1,6 +1,6 @@
 import uuid
 
-from sqlalchemy import String
+from sqlalchemy import String, Float
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -15,8 +15,6 @@ class Order(Base):
         default=lambda: str(uuid.uuid4()),
     )
 
-    status: Mapped[str] = mapped_column(
-        String,
-        default="PENDING",
-    )
-
+    item_name: Mapped[str] = mapped_column(String)
+    price: Mapped[float] = mapped_column(Float)
+    status: Mapped[str] = mapped_column(String, default="PENDING")

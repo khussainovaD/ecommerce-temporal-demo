@@ -8,6 +8,8 @@ class OrderCreate(BaseModel):
 
 class OrderResponse(BaseModel):
     id: str
+    item_name: str
+    price: float
     status: str
 
     class Config:

@@ -2,13 +2,12 @@ version: "3.9"
 
 services:
   temporal:
-    image: temporalio/auto-setup:1.25
+    image: temporalio/admin-tools:latest
     container_name: temporal
     ports:
       - "7233:7233"
       - "8233:8233"
-    environment:
-      - DB=sqlite
+    command: ["temporal", "server", "start-dev", "--ip", "0.0.0.0"]
 
   postgres:
     image: postgres:15

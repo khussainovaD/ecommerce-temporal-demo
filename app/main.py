@@ -2,11 +2,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from app.routers import orders, mocks
 from app.database import init_db
+from app.temporal_client import TemporalManager
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
-    yield   
+    await TemporalManager.connect()
+    yield
 
 app = FastAPI(lifespan=lifespan, title="Ecommerce Temporal Demo", version="1.0")
 
