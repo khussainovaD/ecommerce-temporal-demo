@@ -1,5 +1,6 @@
 import httpx
 from temporalio import activity 
+from temporalio.exceptions import ApplicationError
 
 @activity.defn
 async def payment_activity(order_id: str) -> str:
@@ -10,8 +11,7 @@ async def payment_activity(order_id: str) -> str:
             json={"order_id": order_id, "amount": 1000.0}
         )
         if response.status_code != 200:
-            print(f"Payment error {response.status_code}")
-            raise Exception(f"Payment failed: {response.text}")
+            raise ApplicationError(f"Payment failed: {response.text}")
 
         data = response.json()
         print("Successfull payment!", data)
@@ -26,8 +26,7 @@ async def delivery_activity(order_id: str) -> str:
             json={"order_id": order_id, "address": "Test Address"}
         )
         if response.status_code != 200:
-            print(f"Delivery error {response.status_code}")
-            raise Exception(f"Delivery failed: {response.text}")
+            raise ApplicationError(f"Delivery failed: {response.text}")
 
         data = response.json()
         print("Successfull delivery!", data)

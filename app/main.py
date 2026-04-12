@@ -1,8 +1,8 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from app.routers import orders, mocks
-from app.database import init_db
-from app.temporal_client import TemporalManager
+from app.api.routers import mocks, orders
+from app.db.session import init_db
+from app.temporal.client import TemporalManager
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

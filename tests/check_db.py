@@ -1,13 +1,12 @@
-# check_db.py
 import asyncio
 import sys
 from sqlalchemy import text
-from app.database import engine, init_db
+from app.db.base import engine
+from app.db.session import init_db
 
-# --- Возвращаем этот блок для Windows ---
+
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-# ----------------------------------------
 
 
 async def test_connection():

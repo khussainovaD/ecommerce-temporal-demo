@@ -3,8 +3,8 @@ import asyncio
 from temporalio.client import Client
 from temporalio.worker import Worker
 
-from app.workflow import Workflow
-from app.activities import delivery_activity, payment_activity
+from app.temporal.workflows.order_workflow import Workflow
+from app.temporal.activities.order_activities import delivery_activity, payment_activity
 
 
 async def main():

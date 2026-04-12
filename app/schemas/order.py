@@ -14,13 +14,3 @@ class OrderResponse(BaseModel):
 
     class Config:
         from_attributes = True
-
-
-class PaymentRequest(BaseModel):  # мок
-    order_id: str
-    amount: float
-
-
-class DeliveryRequest(BaseModel):
-    order_id: str
-    address: str = "Test Address"
